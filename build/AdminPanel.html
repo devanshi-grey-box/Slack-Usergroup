@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style>
+      body { font-family: Arial, sans-serif; padding: 10px; }
+      button { margin: 5px 0; padding: 8px 12px; width: 100%; }
+      h3 { margin-bottom: 5px; }
+    </style>
+  </head>
+  <body>
+    <h3>Slack Admin Panel</h3>
+    <button onclick="runFunction('syncPeopleDirectory')">Sync People Directory</button>
+    <button onclick="runFunction('regenerateUsergroups')">Regenerate Usergroups Sheet</button>
+    <button onclick="runFunction('runSyncUsergroups')">Sync All Usergroups</button>
+    <button onclick="runFunction('syncAllTeamsToSlack')">Sync All Teams to Slack</button>
+
+    <div id="status" style="margin-top:10px; color: green;"></div>
+
+    <script>
+      function runFunction(funcName) {
+        google.script.run.withSuccessHandler(function(res){
+          document.getElementById('status').innerText = funcName + ' executed successfully!';
+        }).withFailureHandler(function(err){
+          document.getElementById('status').innerText = 'Error: ' + err.message;
+        })[funcName]();
+      }
+    </script>
+  </body>
+</html>
